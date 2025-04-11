@@ -24,6 +24,7 @@
 #define D_LCTL MT(MOD_LCTL, SE_D)
 #define F_LSFT MT(MOD_LSFT, SE_F)
 #define STR_RCMD MT(MOD_RGUI, SE_ASTR)
+#define O_RCMD MT(MOD_RGUI, SE_ODIA)
 #define L_RALT MT(MOD_RALT, SE_L)
 #define K_RCTL MT(MOD_RCTL, SE_K)
 #define J_RSFT MT(MOD_RSFT, SE_J)
