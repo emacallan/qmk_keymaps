@@ -21,38 +21,33 @@ enum tap_dance_codes {
 };
 
 enum layers {
-    BASE,  // default layer
+    BASE,   // default layer
     LSYMB,  // symbols
     RSYMB,  // symbols
-    NUMB,  // symbols
-    MDIA,  // media keys
-    ARROW, // arrow keys
+    NUMB,   // symbols
+    MDIA,   // media keys
+    ARROW,  // arrow keys
     MOUSE,  // mouse keys
 };
 
-const key_override_t shift_lprn = ko_make_basic(MOD_MASK_SHIFT, SE_LPRN, SE_LABK);
-const key_override_t shift_rprn = ko_make_basic(MOD_MASK_SHIFT, SE_RPRN, SE_RABK);
-const key_override_t shift_lbrc = ko_make_basic(MOD_MASK_SHIFT, SE_LBRC, SE_LCBR);
-const key_override_t shift_rbrc = ko_make_basic(MOD_MASK_SHIFT, SE_RBRC, SE_RCBR);
-const key_override_t shift_slsh = ko_make_basic(MOD_MASK_SHIFT, SE_SLSH, SE_BSLS);
-const key_override_t shift_astr = ko_make_basic(MOD_MASK_SHIFT, SE_ASTR, SE_PERC);
-const key_override_t shift_dlr = ko_make_basic(MOD_MASK_SHIFT, SE_DLR, SE_EXLM);
-const key_override_t shift_at = ko_make_basic(MOD_MASK_SHIFT, SE_AT, SE_AMPR);
+const key_override_t shift_lprn = ko_make_basic(MOD_MASK_SHIFT, SE_LPRN, SE_RPRN);
+const key_override_t shift_lbrc = ko_make_basic(MOD_MASK_SHIFT, SE_LBRC, SE_RBRC);
+const key_override_t shift_lcbr = ko_make_basic(MOD_MASK_SHIFT, SE_LCBR, SE_RCBR);
+const key_override_t shift_labk = ko_make_basic(MOD_MASK_SHIFT, SE_LABK, SE_RABK);
+const key_override_t shift_arng = ko_make_basic(MOD_MASK_ALT, SE_ARNG, SE_ADIA);
 
 
 const key_override_t *overrides[] = {
   &shift_lprn,
-  &shift_rprn,
   &shift_lbrc,
-  &shift_rbrc, 
-  &shift_slsh,
-  &shift_astr,
-  &shift_dlr,
-  &shift_at,
+  &shift_lcbr,
+  &shift_labk,
+  &shift_arng,
   NULL,
 };
 
 const key_override_t **key_overrides = overrides;
+
 
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -60,56 +55,56 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //    ┌─────────┬────────┬──────────────┬──────────────┬────────────────┬─────┐   ┌──────┬─────────────────┬──────────────┬────────┬────────────┬─────┐
 //    │ BL_BRTG │   no   │      no      │      no      │       no       │ no  │   │  no  │       no        │      no      │   no   │     no     │ no  │
 //    ├─────────┼────────┼──────────────┼──────────────┼────────────────┼─────┤   ├──────┼─────────────────┼──────────────┼────────┼────────────┼─────┤
-//    │   esc   │   Q    │ LT(ARROW, W) │ LT(RSYMB, E) │  LT(NUMB, R)   │  T  │   │  Y   │   LT(NUMB, U)   │ LT(LSYMB, I) │   O    │     P      │  Å  │
+//    │   esc   │   Q    │ LT(ARROW, W) │ LT(RSYMB, E) │  LT(NUMB, R)   │  T  │   │  Y   │   LT(NUMB, U)   │ LT(LSYMB, I) │   O    │     Ö      │  Å  │
 //    ├─────────┼────────┼──────────────┼──────────────┼────────────────┼─────┤   ├──────┼─────────────────┼──────────────┼────────┼────────────┼─────┤
-//    │   esc   │ CMD<A> │    ALT<S>    │   CTRL<D>    │      ↑<F>      │  G  │   │  H   │      ↑<J>       │   CTRL<K>    │ ALT<L> │ MT(cmd, !) │ ent │
+//    │   esc   │ CMD<A> │    ALT<S>    │   CTRL<D>    │      ↑<F>      │  G  │   │  H   │      ↑<J>       │   CTRL<K>    │ ALT<L> │ MT(cmd, P) │ ent │
 //    ├─────────┼────────┼──────────────┼──────────────┼────────────────┼─────┤   ├──────┼─────────────────┼──────────────┼────────┼────────────┼─────┤
 //    │  bspc   │   Z    │      X       │      C       │ MT(LCA(V), V)  │  B  │   │  N   │ MT(alt|ctrl, M) │      ,       │   .    │     -      │ ent │
 //    └─────────┴────────┴──────────────┴──────────────┼────────────────┼─────┤   ├──────┼─────────────────┼──────────────┴────────┴────────────┴─────┘
 //                                                     │ LT(MOUSE, spc) │ tab │   │ bspc │ LT(ARROW, bspc) │
 //                                                     └────────────────┴─────┘   └──────┴─────────────────┘
-  BL_BRTG , KC_NO  , KC_NO           , KC_NO           , KC_NO               , KC_NO  ,     KC_NO   , KC_NO                       , KC_NO           , KC_NO  , KC_NO                 , KC_NO  ,
-  KC_ESC  , SE_Q   , LT(ARROW, SE_W) , LT(RSYMB, SE_E) , LT(NUMB, SE_R)      , SE_T   ,     SE_Y    , LT(NUMB, SE_U)              , LT(LSYMB, SE_I) , SE_O   , SE_P                  , SE_ARNG,
-  KC_ESC  , A_LCMD , S_LALT          , D_LCTL          , F_LSFT              , SE_G   ,     SE_H    , J_RSFT                      , K_RCTL          , L_RALT , MT(MOD_RGUI, KC_EXLM) , KC_ENT ,
-  KC_BSPC , SE_Z   , SE_X            , SE_C            , MT(LCA(SE_V), SE_V) , SE_B   ,     SE_N    , MT(MOD_LALT|MOD_LCTL, SE_M) , SE_COMM         , SE_DOT , SE_MINS               , KC_ENT ,
+  BL_BRTG , KC_NO  , KC_NO           , KC_NO           , KC_NO               , KC_NO  ,     KC_NO   , KC_NO                       , KC_NO           , KC_NO  , KC_NO              , KC_NO  ,
+  KC_ESC  , SE_Q   , LT(ARROW, SE_W) , LT(RSYMB, SE_E) , LT(NUMB, SE_R)      , SE_T   ,     SE_Y    , LT(NUMB, SE_U)              , LT(LSYMB, SE_I) , SE_O   , SE_ODIA            , SE_ARNG,
+  KC_ESC  , A_LCMD , S_LALT          , D_LCTL          , F_LSFT              , SE_G   ,     SE_H    , J_RSFT                      , K_RCTL          , L_RALT , MT(MOD_RGUI, SE_P) , KC_ENT ,
+  KC_BSPC , SE_Z   , SE_X            , SE_C            , MT(LCA(SE_V), SE_V) , SE_B   ,     SE_N    , MT(MOD_LALT|MOD_LCTL, SE_M) , SE_COMM         , SE_DOT , SE_MINS            , KC_ENT ,
                                                          LT(MOUSE, KC_SPC)   , KC_TAB ,     KC_BSPC , LT(ARROW, KC_BSPC)
 ),
 
 [LSYMB] = LAYOUT(
-//    ┌─────┬──────────┬──────────┬─────┬──────┬──────────┐   ┌──────────┬───────────┬─────┬─────┬─────┬──────────┐
-//    │     │          │          │     │      │          │   │          │           │     │     │     │    no    │
-//    ├─────┼──────────┼──────────┼─────┼──────┼──────────┤   ├──────────┼───────────┼─────┼─────┼─────┼──────────┤
-//    │ esc │    !     │   A(2)   │  #  │ perc │    &     │   │ ^ (dead) │    no     │ no  │ no  │ no  │ ` (dead) │
-//    ├─────┼──────────┼──────────┼─────┼──────┼──────────┤   ├──────────┼───────────┼─────┼─────┼─────┼──────────┤
-//    │ esc │ ~ (dead) │ ` (dead) │  '  │  "   │    $     │   │    ?     │ MT(↑, no) │ no  │ no  │ no  │ ` (dead) │
-//    ├─────┼──────────┼──────────┼─────┼──────┼──────────┤   ├──────────┼───────────┼─────┼─────┼─────┼──────────┤
-//    │ esc │    #     │    no    │  =  │  no  │ ^ (dead) │   │    no    │    no     │ no  │ no  │ no  │ ` (dead) │
-//    └─────┴──────────┴──────────┴─────┼──────┼──────────┤   ├──────────┼───────────┼─────┴─────┴─────┴──────────┘
+//    ┌─────┬──────────┬──────────┬─────┬──────┬──────────┐   ┌──────────┬───────────┬──────────────┬─────────────┬─────────────┬──────────┐
+//    │     │          │          │     │      │          │   │          │           │              │             │             │    no    │
+//    ├─────┼──────────┼──────────┼─────┼──────┼──────────┤   ├──────────┼───────────┼──────────────┼─────────────┼─────────────┼──────────┤
+//    │ esc │    !     │   A(2)   │  #  │ perc │    &     │   │ ^ (dead) │    no     │      no      │     no      │     no      │ ` (dead) │
+//    ├─────┼──────────┼──────────┼─────┼──────┼──────────┤   ├──────────┼───────────┼──────────────┼─────────────┼─────────────┼──────────┤
+//    │ esc │ ~ (dead) │ ` (dead) │  '  │  "   │    $     │   │    ?     │ MT(↑, no) │ MT(ctrl, no) │ MT(alt, no) │ MT(cmd, no) │ ` (dead) │
+//    ├─────┼──────────┼──────────┼─────┼──────┼──────────┤   ├──────────┼───────────┼──────────────┼─────────────┼─────────────┼──────────┤
+//    │ esc │    #     │    no    │  =  │  no  │ ^ (dead) │   │    no    │    no     │      no      │     no      │     no      │ ` (dead) │
+//    └─────┴──────────┴──────────┴─────┼──────┼──────────┤   ├──────────┼───────────┼──────────────┴─────────────┴─────────────┴──────────┘
 //                                      │      │          │   │          │           │
 //                                      └──────┴──────────┘   └──────────┴───────────┘
-  KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS ,     KC_TRNS , KC_TRNS             , KC_TRNS , KC_TRNS , KC_TRNS , KC_NO ,
-  KC_ESC  , SE_EXLM , A(2)    , SE_HASH , SE_PERC , SE_AMPR ,     SE_CIRC , KC_NO               , KC_NO   , KC_NO   , KC_NO   , SE_GRV,
-  KC_ESC  , SE_TILD , SE_GRV  , SE_QUOT , SE_DQUO , SE_DLR  ,     SE_QUES , MT(MOD_RSFT, KC_NO) , KC_NO   , KC_NO   , KC_NO   , SE_GRV,
-  KC_ESC  , SE_HASH , KC_NO   , SE_EQL  , KC_NO   , SE_CIRC ,     KC_NO   , KC_NO               , KC_NO   , KC_NO   , KC_NO   , SE_GRV,
+  KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS ,     KC_TRNS , KC_TRNS             , KC_TRNS             , KC_TRNS             , KC_TRNS             , KC_NO ,
+  KC_ESC  , SE_EXLM , A(SE_2) , SE_HASH , SE_PERC , SE_AMPR ,     SE_CIRC , KC_NO               , KC_NO               , KC_NO               , KC_NO               , SE_GRV,
+  KC_ESC  , SE_TILD , SE_GRV  , SE_QUOT , SE_DQUO , SE_DLR  ,     SE_QUES , MT(MOD_RSFT, KC_NO) , MT(MOD_RCTL, KC_NO) , MT(MOD_RALT, KC_NO) , MT(MOD_RGUI, KC_NO) , SE_GRV,
+  KC_ESC  , SE_HASH , KC_NO   , SE_EQL  , KC_NO   , SE_CIRC ,     KC_NO   , KC_NO               , KC_NO               , KC_NO               , KC_NO               , SE_GRV,
                                           KC_TRNS , KC_TRNS ,     KC_TRNS , KC_TRNS
 ),
 
 [RSYMB] = LAYOUT(
-//    ┌──────────┬─────┬─────┬─────┬───────────┬──────────┐   ┌─────┬─────┬─────┬─────┬─────┬─────┐
-//    │ ` (dead) │     │     │     │           │          │   │     │     │     │     │     │ no  │
-//    ├──────────┼─────┼─────┼─────┼───────────┼──────────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
-//    │   esc    │ no  │ no  │ no  │    no     │ ^ (dead) │   │  /  │  (  │  )  │  +  │  ?  │ esc │
-//    ├──────────┼─────┼─────┼─────┼───────────┼──────────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
-//    │   esc    │ no  │ no  │ no  │ MT(↑, no) │    no    │   │  \  │  [  │  ]  │  *  │  =  │ esc │
-//    ├──────────┼─────┼─────┼─────┼───────────┼──────────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
-//    │   esc    │ no  │ no  │ no  │    no     │    no    │   │  |  │  {  │  }  │ no  │ no  │ esc │
-//    └──────────┴─────┴─────┴─────┼───────────┼──────────┤   ├─────┼─────┼─────┴─────┴─────┴─────┘
-//                                 │           │          │   │     │     │
-//                                 └───────────┴──────────┘   └─────┴─────┘
+//    ┌──────────┬──────┬──────┬──────┬───────────┬──────────┐   ┌─────┬─────┬─────┬─────┬─────┬─────┐
+//    │ ` (dead) │      │      │      │           │          │   │     │     │     │     │     │ no  │
+//    ├──────────┼──────┼──────┼──────┼───────────┼──────────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
+//    │   esc    │  no  │  no  │  no  │    no     │ ^ (dead) │   │  \  │  (  │  <  │  +  │  ?  │ esc │
+//    ├──────────┼──────┼──────┼──────┼───────────┼──────────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
+//    │   esc    │ lgui │ lalt │ lctl │ MT(↑, no) │    no    │   │  /  │  [  │ no  │  *  │  =  │ esc │
+//    ├──────────┼──────┼──────┼──────┼───────────┼──────────┤   ├─────┼─────┼─────┼─────┼─────┼─────┤
+//    │   esc    │  no  │  no  │  no  │    no     │    no    │   │  |  │  {  │ no  │ no  │ no  │ esc │
+//    └──────────┴──────┴──────┴──────┼───────────┼──────────┤   ├─────┼─────┼─────┴─────┴─────┴─────┘
+//                                    │           │          │   │     │     │
+//                                    └───────────┴──────────┘   └─────┴─────┘
   SE_GRV , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS             , KC_TRNS ,     KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_NO ,
-  KC_ESC , KC_NO   , KC_NO   , KC_NO   , KC_NO               , SE_CIRC ,     SE_SLSH , SE_LPRN , SE_RPRN , SE_PLUS , SE_QUES , KC_ESC,
-  KC_ESC , KC_NO   , KC_NO   , KC_NO   , MT(MOD_LSFT, KC_NO) , KC_NO   ,     SE_BSLS , SE_LBRC , SE_RBRC , SE_ASTR , SE_EQL  , KC_ESC,
-  KC_ESC , KC_NO   , KC_NO   , KC_NO   , KC_NO               , KC_NO   ,     SE_PIPE , SE_LCBR , SE_RCBR , KC_NO   , KC_NO   , KC_ESC,
+  KC_ESC , KC_NO   , KC_NO   , KC_NO   , KC_NO               , SE_CIRC ,     SE_BSLS , SE_LPRN , SE_LABK , SE_PLUS , SE_QUES , KC_ESC,
+  KC_ESC , KC_LGUI , KC_LALT , KC_LCTL , MT(MOD_LSFT, KC_NO) , KC_NO   ,     SE_SLSH , SE_LBRC , KC_NO   , SE_ASTR , SE_EQL  , KC_ESC,
+  KC_ESC , KC_NO   , KC_NO   , KC_NO   , KC_NO               , KC_NO   ,     SE_PIPE , SE_LCBR , KC_NO   , KC_NO   , KC_NO   , KC_ESC,
                                          KC_TRNS             , KC_TRNS ,     KC_TRNS , KC_TRNS
 ),
 
@@ -117,18 +112,18 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //    ┌──────────┬──────────────────────┬─────────────┬──────────────┬───────────┬─────┐   ┌─────┬─────┬─────┬─────┬──────┬─────┐
 //    │ ` (dead) │                      │             │              │           │     │   │     │     │     │     │      │ no  │
 //    ├──────────┼──────────────────────┼─────────────┼──────────────┼───────────┼─────┤   ├─────┼─────┼─────┼─────┼──────┼─────┤
-//    │   esc    │          no          │     no      │      no      │    no     │ no  │   │ no  │  1  │  2  │  3  │  no  │     │
+//    │   esc    │          no          │     no      │      no      │    no     │ no  │   │ no  │  7  │  8  │  9  │  no  │     │
 //    ├──────────┼──────────────────────┼─────────────┼──────────────┼───────────┼─────┤   ├─────┼─────┼─────┼─────┼──────┼─────┤
 //    │   esc    │ MT(MOD_MASK_GUI, no) │ MT(alt, no) │ MT(ctrl, no) │ MT(↑, no) │ no  │   │  0  │  4  │  5  │  6  │  no  │     │
 //    ├──────────┼──────────────────────┼─────────────┼──────────────┼───────────┼─────┤   ├─────┼─────┼─────┼─────┼──────┼─────┤
-//    │   esc    │          no          │     no      │      no      │    no     │ no  │   │ no  │  7  │  8  │  9  │ perc │     │
+//    │   esc    │          no          │     no      │      no      │    no     │ no  │   │ no  │  1  │  2  │  3  │ perc │     │
 //    └──────────┴──────────────────────┴─────────────┴──────────────┼───────────┼─────┤   ├─────┼─────┼─────┴─────┴──────┴─────┘
 //                                                                   │           │     │   │     │     │
 //                                                                   └───────────┴─────┘   └─────┴─────┘
   SE_GRV , KC_TRNS                 , KC_TRNS             , KC_TRNS             , KC_TRNS             , KC_TRNS ,     KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_NO  ,
-  KC_ESC , KC_NO                   , KC_NO               , KC_NO               , KC_NO               , KC_NO   ,     KC_NO   , SE_1    , SE_2    , SE_3    , KC_NO   , KC_TRNS,
+  KC_ESC , KC_NO                   , KC_NO               , KC_NO               , KC_NO               , KC_NO   ,     KC_NO   , SE_7    , SE_8    , SE_9    , KC_NO   , KC_TRNS,
   KC_ESC , MT(MOD_MASK_GUI, KC_NO) , MT(MOD_LALT, KC_NO) , MT(MOD_LCTL, KC_NO) , MT(MOD_LSFT, KC_NO) , KC_NO   ,     SE_0    , SE_4    , SE_5    , SE_6    , KC_NO   , KC_TRNS,
-  KC_ESC , KC_NO                   , KC_NO               , KC_NO               , KC_NO               , KC_NO   ,     KC_NO   , SE_7    , SE_8    , SE_9    , SE_PERC , KC_TRNS,
+  KC_ESC , KC_NO                   , KC_NO               , KC_NO               , KC_NO               , KC_NO   ,     KC_NO   , SE_1    , SE_2    , SE_3    , SE_PERC , KC_TRNS,
                                                                                  KC_TRNS             , KC_TRNS ,     KC_TRNS , KC_TRNS
 ),
 
