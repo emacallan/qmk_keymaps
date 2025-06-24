@@ -167,6 +167,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 
+void leader_start_user(void) {
+}
+
+void leader_end_user(void) {
+  if (leader_sequence_one_key(SE_W)) {
+    TG(ARROW)
+  }
+}
+
 
 void keyboard_post_init_user(void) {
 
