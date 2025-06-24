@@ -30,3 +30,5 @@
 #define L_RALT MT(MOD_RALT, SE_L)
 #define K_RCTL MT(MOD_RCTL, SE_K)
 #define J_RSFT MT(MOD_RSFT, SE_J)
+#define LEADER_TIMEOUT 200
+#define LEADER_PER_KEY_TIMING
