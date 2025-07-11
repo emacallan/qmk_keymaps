@@ -73,23 +73,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                          KC_SPC              , KC_TAB ,     LT(ARROW, KC_BSPC) , OSL(CONTROL)
 ),
 
-//    ┌─────┬─────┬─────┬────────────┬───────────┬─────┐   ┌─────┬──────────┬────────────┬─────┬─────┬────┐
-//    │     │     │     │            │           │     │   │     │          │            │     │     │ no │
-//    ├─────┼─────┼─────┼────────────┼───────────┼─────┤   ├─────┼──────────┼────────────┼─────┼─────┼────┤
-//    │ no  │ no  │ no  │     no     │    no     │ no  │   │ no  │    no    │     no     │ no  │ no  │ no │
-//    ├─────┼─────┼─────┼────────────┼───────────┼─────┤   ├─────┼──────────┼────────────┼─────┼─────┼────┤
-//    │ no  │ no  │ no  │ OSL(RSYMB) │ OSL(NUMB) │ no  │   │ no  │    no    │ OSL(LSYMB) │ no  │ no  │ no │
-//    ├─────┼─────┼─────┼────────────┼───────────┼─────┤   ├─────┼──────────┼────────────┼─────┼─────┼────┤
-//    │ no  │ no  │ no  │     no     │    no     │ no  │   │ no  │    no    │     no     │ no  │ no  │ no │
-//    └─────┴─────┴─────┴────────────┼───────────┼─────┤   ├─────┼──────────┼────────────┴─────┴─────┴────┘
-//                                   │           │     │   │     │ TO(BASE) │
-//                                   └───────────┴─────┘   └─────┴──────────┘
+//    ┌─────┬──────────┬──────────┬────────────┬───────────┬─────┐   ┌─────┬──────────┬────────────┬──────────┬──────────┬────┐
+//    │     │          │          │            │           │     │   │     │          │            │          │          │ no │
+//    ├─────┼──────────┼──────────┼────────────┼───────────┼─────┤   ├─────┼──────────┼────────────┼──────────┼──────────┼────┤
+//    │ no  │    no    │    no    │ OSL(RSYMB) │ OSL(NUMB) │ no  │   │ no  │    no    │ OSL(LSYMB) │    no    │    no    │ no │
+//    ├─────┼──────────┼──────────┼────────────┼───────────┼─────┤   ├─────┼──────────┼────────────┼──────────┼──────────┼────┤
+//    │ no  │ OSM(cmd) │ OSM(alt) │ OSM(ctrl)  │  OSM(↑)   │ no  │   │ no  │  OSM(↑)  │ OSM(ctrl)  │ OSM(alt) │ OSM(cmd) │ no │
+//    ├─────┼──────────┼──────────┼────────────┼───────────┼─────┤   ├─────┼──────────┼────────────┼──────────┼──────────┼────┤
+//    │ no  │    no    │    no    │     no     │    no     │ no  │   │ no  │    no    │     no     │    no    │    no    │ no │
+//    └─────┴──────────┴──────────┴────────────┼───────────┼─────┤   ├─────┼──────────┼────────────┴──────────┴──────────┴────┘
+//                                             │           │     │   │     │ TO(BASE) │
+//                                             └───────────┴─────┘   └─────┴──────────┘
 [CONTROL] = LAYOUT(
-  KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS    , KC_TRNS   , KC_TRNS ,     KC_TRNS , KC_TRNS  , KC_TRNS    , KC_TRNS , KC_TRNS , KC_NO,
-  KC_NO   , KC_NO   , KC_NO   , KC_NO      , KC_NO     , KC_NO   ,     KC_NO   , KC_NO    , KC_NO      , KC_NO   , KC_NO   , KC_NO,
-  KC_NO   , KC_NO   , KC_NO   , OSL(RSYMB) , OSL(NUMB) , KC_NO   ,     KC_NO   , KC_NO    , OSL(LSYMB) , KC_NO   , KC_NO   , KC_NO,
-  KC_NO   , KC_NO   , KC_NO   , KC_NO      , KC_NO     , KC_NO   ,     KC_NO   , KC_NO    , KC_NO      , KC_NO   , KC_NO   , KC_NO,
-                                             KC_TRNS   , KC_TRNS ,     KC_TRNS , TO(BASE)
+  KC_TRNS , KC_TRNS       , KC_TRNS       , KC_TRNS       , KC_TRNS       , KC_TRNS ,     KC_TRNS , KC_TRNS       , KC_TRNS       , KC_TRNS       , KC_TRNS       , KC_NO,
+  KC_NO   , KC_NO         , KC_NO         , OSL(RSYMB)    , OSL(NUMB)     , KC_NO   ,     KC_NO   , KC_NO         , OSL(LSYMB)    , KC_NO         , KC_NO         , KC_NO,
+  KC_NO   , OSM(MOD_LGUI) , OSM(MOD_LALT) , OSM(MOD_LCTL) , OSM(MOD_LSFT) , KC_NO   ,     KC_NO   , OSM(MOD_RSFT) , OSM(MOD_RCTL) , OSM(MOD_RALT) , OSM(MOD_RGUI) , KC_NO,
+  KC_NO   , KC_NO         , KC_NO         , KC_NO         , KC_NO         , KC_NO   ,     KC_NO   , KC_NO         , KC_NO         , KC_NO         , KC_NO         , KC_NO,
+                                                            KC_TRNS       , KC_TRNS ,     KC_TRNS , TO(BASE)
 ),
 
 //    ┌─────┬──────────┬──────────┬─────┬──────┬──────────┐   ┌──────────┬───────────┬──────────────┬─────────────┬─────────────┬──────────┐
@@ -187,6 +187,24 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                                              KC_TRNS             , KC_TRNS ,     TO(BASE) , KC_TRNS
 )
 };
+
+void oneshot_mods_changed_user(uint8_t mods) {
+  if (mods & MOD_MASK_SHIFT) {
+    layer_move(BASE);
+  }
+  if (mods & MOD_MASK_CTRL) {
+    layer_move(BASE);
+  }
+  if (mods & MOD_MASK_ALT) {
+    layer_move(BASE);
+  }
+  if (mods & MOD_MASK_GUI) {
+    layer_move(BASE);
+  }
+  if (!mods) {
+    layer_move(BASE);
+  }
+}
 
 
 void leader_start_user(void) {
